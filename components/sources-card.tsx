@@ -23,7 +23,8 @@ export function SourcesCard({ jobs, rows, fixedJob }: { jobs: { id: number; titl
   const best = list[0];
 
   return (
-    <div className="card overflow-hidden">
+    // No overflow-hidden here: the job picker's list must be able to open past the card's edge.
+    <div className="card relative">
       <div className="border-b border-shell px-6 py-4">
         <h3 className="font-display text-lg font-extrabold text-ink">Where applicants come from</h3>
         {!fixedJob && (
